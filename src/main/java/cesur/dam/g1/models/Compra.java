@@ -27,11 +27,24 @@ public class Compra {
 
     @ManyToOne(
             fetch = FetchType.EAGER,
-            optional = false,
-            cascade = CascadeType.PERSIST
+            optional = false
     )
     @JoinColumn(name = "id_equipo", nullable = false)
     private Equipo equipo;
 
+    public void addEquipo(Equipo e){
+        this.equipo = e;
+        e.getCompras().add(this);
+    }
 
+    @Override
+    public String toString() {
+        return "Compra{" +
+                "id=" + id +
+                ", fecha=" + fecha +
+                ", responsable='" + responsable + '\'' +
+                ", cantidad=" + cantidad +
+                ", equipo=" + equipo.getNombre() +
+                '}';
+    }
 }
